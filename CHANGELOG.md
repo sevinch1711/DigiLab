@@ -3,3 +3,4 @@
 - 2026-09-02: Refactor physics simulation hooks
 - 2026-09-03: Refactor physics simulation hooks
 - 2026-09-03: Optimize canvas rendering
+- 2026-09-08: Update TypeScript types
