@@ -12,3 +12,4 @@
 - 2026-09-24: Fix mobile layout
 - 2026-09-29: Fix mobile layout
 - 2026-09-29: Refactor physics simulation hooks
+- 2026-10-07: Refactor physics simulation hooks
