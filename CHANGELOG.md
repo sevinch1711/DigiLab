@@ -14,3 +14,4 @@
 - 2026-09-29: Refactor physics simulation hooks
 - 2026-10-07: Refactor physics simulation hooks
 - 2026-10-12: Optimize canvas rendering
+- 2026-10-14: Fix mobile layout
