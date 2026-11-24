@@ -27,3 +27,4 @@
 - 2026-11-18: Refactor physics simulation hooks
 - 2026-11-20: Fix mobile layout
 - 2026-11-24: Update TypeScript types
+- 2026-11-24: Refactor physics simulation hooks
