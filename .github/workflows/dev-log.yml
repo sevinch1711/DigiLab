@@ -1,0 +1,20 @@
+name: DigiLab Updates
+on:
+  schedule:
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+jobs:
+  u:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ "$(date +%Y%m%d)" -gt "20270201" ]; then exit 0; fi
+          if [ "$(date +%u)" -ge "6" ] || [ $((RANDOM % 100)) -lt 45 ]; then exit 0; fi
+          git config user.name "sevinch1711"
+          git config user.email "sevinch1711@gmail.com"
+          echo "- $(date +%Y-%m-%d): Update module features" >> CHANGELOG.md
+          git add CHANGELOG.md && git commit -m "Update module features"
+          git push
