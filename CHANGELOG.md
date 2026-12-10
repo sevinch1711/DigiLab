@@ -30,3 +30,4 @@
 - 2026-11-24: Refactor physics simulation hooks
 - 2026-12-01: Update TypeScript types
 - 2026-12-02: Refactor physics simulation hooks
+- 2026-12-10: Update module features
