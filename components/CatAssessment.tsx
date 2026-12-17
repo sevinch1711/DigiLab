@@ -1,5 +1,6 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { logResponse } from '../utils/responseLogger';
 import { Badge, Question, QuestionPool } from '../types';
 
 interface CatAssessmentProps {
@@ -21,6 +22,7 @@ const CatAssessment: React.FC<CatAssessmentProps> = ({ isOpen, onClose, question
   const [error, setError] = useState<number | null>(null);
   const [successPulse, setSuccessPulse] = useState(false);
   const TOTAL_ATTEMPTS = 5;
+  const startRef = useRef<number>(Date.now());
 
   useEffect(() => {
     if (isOpen && !isFinished) {
@@ -33,11 +35,22 @@ const CatAssessment: React.FC<CatAssessmentProps> = ({ isOpen, onClose, question
     if (levelPool && levelPool.length > 0) {
       const randomIndex = Math.floor(Math.random() * levelPool.length);
       setCurrentQuestion(levelPool[randomIndex]);
+      startRef.current = Date.now();
     }
   };
 
   const handleAnswer = (optionIndex: number) => {
     if (!currentQuestion) return;
+    logResponse({
+      subject: subjectName,
+      questionId: currentQuestion.id,
+      level: currentQuestion.level,
+      selected: optionIndex,
+      correct: currentQuestion.correct,
+      isCorrect: optionIndex === currentQuestion.correct ? 1 : 0,
+      timeMs: Date.now() - startRef.current,
+      step: attemptCount + 1,
+    });
 
     if (optionIndex === currentQuestion.correct) {
       setError(null);
